@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}User Feedback - ZFAAF Theory{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>User Feedback & Testimonials</h1>
+    <h2>What Organizations Think About the ZFAAF Theory</h2>
+</div>
+
+<div class="content-section">
+    <h2>Community Insights</h2>
+    <p>Hear from Zimbabwean financial and fintech institutions about their experience with the Zimbabwe Fintech AI Adoption Framework (ZFAAF) and the Organizational Flexibility Score assessment.</p>
+</div>
+
+{% if feedback %}
+    <div class="feedback-grid">
+        {% for item in feedback %}
+        <div class="feedback-card">
+            <div class="feedback-header">
+                <div class="feedback-author">
+                    <strong>{{ item.name }}</strong>
+                    {% if item.organization %}
+                        <span class="organization-badge">{{ item.organization }}</span>
+                    {% endif %}
+                </div>
+                <div class="feedback-rating">
+                    {% for i in range(item.rating) %}⭐{% endfor %}
+                </div>
+            </div>
+            
+            <div class="feedback-content">
+                <p>{{ item.comment }}</p>
+            </div>
+            
+            <div class="feedback-footer">
+                <small>{{ item.timestamp }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="no-data">
+        <p>No feedback submitted yet. Be the first to share your thoughts!</p>
+    </div>
+{% endif %}
+
+<div class="cta-section">
+    <h2>Want to Share Your Feedback?</h2>
+    <p>Complete the OFS assessment to contribute your insights about the ZFAAF theory.</p>
+    <a href="{{ url_for('survey') }}" class="btn btn-primary">Take the Assessment</a>
+</div>
+{% endblock %}

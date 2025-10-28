@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h1>Admin Login</h1>
+    <p>Please log in to access the admin dashboard and view survey responses.</p>
+    
+    <form method="POST" action="{{ url_for('admin_login') }}" class="login-form">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autofocus>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+    
+    <div class="login-info">
+        <p><strong>Default Admin Credentials:</strong></p>
+        <p>Username: admin<br>Password: admin123</p>
+        <p class="note">(Please change the password after first login in production)</p>
+    </div>
+</div>
+{% endblock %}

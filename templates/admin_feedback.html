@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}User Feedback - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>User Feedback on ZFAAF Framework</h1>
+    <p>Review feedback from organizations about the Zimbabwe Fintech AI Adoption Framework</p>
+</div>
+
+<div class="admin-actions">
+    <span class="total-responses">Total Feedback: {{ feedback|length }}</span>
+    <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+
+{% if feedback %}
+    <div class="feedback-container">
+        {% for item in feedback %}
+        <div class="feedback-card">
+            <div class="feedback-header">
+                <div>
+                    <h3>{{ item.name }}</h3>
+                    {% if item.organization %}
+                        <p class="organization-name">{{ item.organization }}</p>
+                    {% endif %}
+                    {% if item.organization_name %}
+                        <p class="organization-name">Assessment for: {{ item.organization_name }}</p>
+                    {% endif %}
+                </div>
+                <div class="feedback-meta">
+                    <div class="rating-display">
+                        <span class="rating-label">Relevance Rating:</span>
+                        <span class="rating-stars">
+                            {% for i in range(item.rating) %}★{% endfor %}
+                            {% for i in range(5 - item.rating) %}☆{% endfor %}
+                        </span>
+                        <span class="rating-score">{{ item.rating }}/5</span>
+                    </div>
+                    <p class="feedback-date">{{ item.timestamp }}</p>
+                </div>
+            </div>
+            
+            <div class="feedback-body">
+                <p class="feedback-comment">{{ item.comment }}</p>
+            </div>
+            
+            <div class="feedback-footer">
+                {% if item.email %}
+                    <span class="feedback-email">✉ {{ item.email }}</span>
+                {% endif %}
+                {% if item.ofs_score %}
+                    <span class="feedback-ofs">OFS: {{ "%.4f"|format(item.ofs_score) }} ({{ "%.1f"|format(item.ofs_score * 100) }}%)</span>
+                {% endif %}
+                <span class="feedback-id">Feedback ID: {{ item.id }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="feedback-statistics">
+        <h2>Feedback Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <p class="stat-value">{{ "%.2f"|format(feedback|map(attribute='rating')|sum / feedback|length) }}/5</p>
+            </div>
+            <div class="stat-card">
+                <h3>5-Star Ratings</h3>
+                <p class="stat-value">{{ feedback|selectattr('rating', 'equalto', 5)|list|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>4-Star Ratings</h3>
+                <p class="stat-value">{{ feedback|selectattr('rating', 'equalto', 4)|list|length }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Responses</h3>
+                <p class="stat-value">{{ feedback|length }}</p>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="no-data">
+        <p>No feedback has been submitted yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

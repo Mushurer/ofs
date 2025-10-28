@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ session.admin_username }}! View and manage all survey responses and user feedback below.</p>
+</div>
+
+<div class="admin-actions">
+    <div class="admin-tabs">
+        <a href="#responses" class="tab-link active" onclick="showTab('responses')">Survey Responses</a>
+        <a href="#feedback" class="tab-link" onclick="showTab('feedback')">User Feedback</a>
+    </div>
+</div>
+
+<div id="responses-tab" class="tab-content active">
+    <div class="admin-table-container">
+        <h2>Survey Responses</h2>
+        {% if responses %}
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Organization</th>
+                        <th>Contact Name</th>
+                        <th>Email</th>
+                        <th>PA Score</th>
+                        <th>DA Score</th>
+                        <th>RE Score</th>
+                        <th>SA Score</th>
+                        <th>OFS Score</th>
+                        <th>Timestamp</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for response in responses %}
+                    <tr>
+                        <td>{{ response.id }}</td>
+                        <td>{{ response.organization_name or 'Anonymous' }}</td>
+                        <td>{{ response.contact_name }}</td>
+                        <td>{{ response.contact_email or 'N/A' }}</td>
+                        <td>{{ "%.2f"|format(response.pa_score) }}</td>
+                        <td>{{ "%.2f"|format(response.da_score) }}</td>
+                        <td>{{ "%.2f"|format(response.re_score) }}</td>
+                        <td>{{ "%.2f"|format(response.sa_score) }}</td>
+                        <td class="ofs-score">
+                            {{ "%.4f"|format(response.ofs_score) }}
+                            <span class="percentage">({{ "%.1f"|format(response.ofs_score * 100) }}%)</span>
+                        </td>
+                        <td>{{ response.timestamp }}</td>
+                        <td>
+                            <a href="{{ url_for('results', response_id=response.id) }}" class="btn-small">View</a>
+                            <a href="{{ url_for('download_report', response_id=response.id) }}" class="btn-small">PDF</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-data">
+                <p>No survey responses yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="feedback-tab" class="tab-content">
+    <div class="admin-table-container">
+        <h2>User Feedback</h2>
+        {% if feedback_list %}
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Organization</th>
+                        <th>Rating</th>
+                        <th>Feedback</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in feedback_list %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.organization or 'N/A' }}</td>
+                        <td>{% for i in range(item.rating) %}⭐{% endfor %}</td>
+                        <td>{{ item.feedback_text[:100] }}{% if item.feedback_text|length > 100 %}...{% endif %}</td>
+                        <td>{{ item.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-data">
+                <p>No feedback submitted yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+<div class="admin-instructions">
+    <h2>Dashboard Features</h2>
+    <ul>
+        <li><strong>View Survey Responses:</strong> All survey submissions are displayed in the table above with key metrics.</li>
+        <li><strong>View User Feedback:</strong> User comments and ratings are accessible via the "User Feedback" tab.</li>
+        <li><strong>Export to CSV:</strong> Click the "Export All Data (CSV)" button to download all survey responses for analysis.</li>
+        <li><strong>View Details:</strong> Click "View Details" to see the full results page for any organization's survey.</li>
+        <li><strong>Download PDF Report:</strong> Click "PDF" to download an individual survey report.</li>
+        <li><strong>Construct Scores:</strong> PA (Process Adaptability), DA (Decision-Making Agility), RE (Resource Elasticity), SA (Structural Adjustability)</li>
+        <li><strong>OFS Score:</strong> The final Organizational Flexibility Score (0-1 scale)</li>
+    </ul>
+</div>
+
+<script>
+function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.getElementById(tabId + '-tab').classList.add('active');
+
+    document.querySelectorAll('.tab-link').forEach(link => {
+        link.classList.remove('active');
+    });
+    document.querySelector(`.tab-link[href="#${tabId}"]`).classList.add('active');
+}
+</script>
+{% endblock %}

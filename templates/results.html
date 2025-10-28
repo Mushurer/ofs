@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Your OFS Results{% endblock %}
+
+{% block content %}
+<div class="results-header">
+    <h1>Your Organizational Flexibility Score Results</h1>
+    <p><strong>Organization:</strong> {{ response.organization_name }}</p>
+    <p><strong>Assessment Date:</strong> {{ response.timestamp }}</p>
+</div>
+
+<div class="results-summary">
+    <div class="ofs-score-display">
+        <h2>Your OFS Score</h2>
+        <div class="score-circle">
+            <div class="score-value">{{ "%.4f" | format(response.ofs_score) }}</div>
+            <div class="score-percentage">{{ "%.1f" | format(response.ofs_score * 100) }}%</div>
+        </div>
+        <div class="score-interpretation">
+            {% if response.ofs_score >= 0.8 %}
+                <p class="interpretation-high"><strong>Excellent Flexibility!</strong> Your organization demonstrates exceptional readiness for AI adoption with strong capabilities across all flexibility dimensions.</p>
+            {% elif response.ofs_score >= 0.6 %}
+                <p class="interpretation-good"><strong>Good Flexibility.</strong> Your organization shows strong readiness for AI adoption with room for targeted improvements in specific areas.</p>
+            {% elif response.ofs_score >= 0.4 %}
+                <p class="interpretation-moderate"><strong>Moderate Flexibility.</strong> Your organization has foundational capabilities but should focus on strengthening key areas before major AI initiatives.</p>
+            {% elif response.ofs_score >= 0.2 %}
+                <p class="interpretation-low"><strong>Limited Flexibility.</strong> Your organization would benefit from significant improvements in organizational readiness before pursuing AI adoption projects.</p>
+            {% else %}
+                <p class="interpretation-very-low"><strong>Low Flexibility.</strong> Consider fundamental organizational changes to build the flexibility needed for successful AI adoption.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="construct-scores">
+    <h2>Detailed Construct Analysis</h2>
+    <p class="section-description">Each construct is scored on a 1-5 scale based on your responses. The normalized scores (0-1) contribute to your final OFS.</p>
+
+    <div class="construct-results-grid">
+        <div class="construct-result">
+            <h3>Process Adaptability (PA)</h3>
+            <div class="score-bar-container">
+                <div class="score-bar" style="width: {{ (response.pa_score / 5 * 100) }}%"></div>
+            </div>
+            <p class="score-details">
+                <strong>Score:</strong> {{ "%.2f" | format(response.pa_score) }} / 5.00<br>
+                <strong>Normalized:</strong> {{ "%.4f" | format((response.pa_score - 1) / 4) }}
+            </p>
+            <p class="construct-description">Ability to modify marketing and operational processes when new technologies are introduced.</p>
+            {% if response.pa_score >= 4.0 %}
+                <p class="recommendation">Your organization excels at process adaptation. Maintain this strength through continuous process reviews.</p>
+            {% elif response.pa_score >= 3.0 %}
+                <p class="recommendation">Good process adaptability. Consider implementing more regular process review cycles.</p>
+            {% else %}
+                <p class="recommendation">Focus on building more flexible workflows and establishing regular process improvement practices.</p>
+            {% endif %}
+        </div>
+
+        <div class="construct-result">
+            <h3>Decision-Making Agility (DA)</h3>
+            <div class="score-bar-container">
+                <div class="score-bar" style="width: {{ (response.da_score / 5 * 100) }}%"></div>
+            </div>
+            <p class="score-details">
+                <strong>Score:</strong> {{ "%.2f" | format(response.da_score) }} / 5.00<br>
+                <strong>Normalized:</strong> {{ "%.4f" | format((response.da_score - 1) / 4) }}
+            </p>
+            <p class="construct-description">Efficiency in management decision-making when technological changes are required.</p>
+            {% if response.da_score >= 4.0 %}
+                <p class="recommendation">Excellent decision-making speed. Your leadership team is well-positioned for rapid tech adoption.</p>
+            {% elif response.da_score >= 3.0 %}
+                <p class="recommendation">Good decision agility. Consider streamlining approval processes further for tech initiatives.</p>
+            {% else %}
+                <p class="recommendation">Work on empowering teams and simplifying approval processes for technology decisions.</p>
+            {% endif %}
+        </div>
+
+        <div class="construct-result">
+            <h3>Resource Elasticity (RE)</h3>
+            <div class="score-bar-container">
+                <div class="score-bar" style="width: {{ (response.re_score / 5 * 100) }}%"></div>
+            </div>
+            <p class="score-details">
+                <strong>Score:</strong> {{ "%.2f" | format(response.re_score) }} / 5.00<br>
+                <strong>Normalized:</strong> {{ "%.4f" | format((response.re_score - 1) / 4) }}
+            </p>
+            <p class="construct-description">Capacity to reallocate budget, staff, and time to support new AI projects.</p>
+            {% if response.re_score >= 4.0 %}
+                <p class="recommendation">Strong resource flexibility. Your organization can effectively support new innovations.</p>
+            {% elif response.re_score >= 3.0 %}
+                <p class="recommendation">Adequate resource elasticity. Consider creating dedicated innovation budgets for AI projects.</p>
+            {% else %}
+                <p class="recommendation">Build contingency resources and establish processes for rapid resource reallocation.</p>
+            {% endif %}
+        </div>
+
+        <div class="construct-result">
+            <h3>Structural Adjustability (SA)</h3>
+            <div class="score-bar-container">
+                <div class="score-bar" style="width: {{ (response.sa_score / 5 * 100) }}%"></div>
+            </div>
+            <p class="score-details">
+                <strong>Score:</strong> {{ "%.2f" | format(response.sa_score) }} / 5.00<br>
+                <strong>Normalized:</strong> {{ "%.4f" | format((response.sa_score - 1) / 4) }}
+            </p>
+            <p class="construct-description">Flexibility of internal structures to reorganize for technology adoption.</p>
+            {% if response.sa_score >= 4.0 %}
+                <p class="recommendation">Excellent structural flexibility. Your organizational design supports rapid adaptation.</p>
+            {% elif response.sa_score >= 3.0 %}
+                <p class="recommendation">Good structural adaptability. Consider creating more cross-functional collaboration opportunities.</p>
+            {% else %}
+                <p class="recommendation">Focus on creating more flexible job roles and fostering cross-functional team formation.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="next-steps">
+    <h2>Understanding Your Score</h2>
+    <p>The OFS formula combines all four constructs equally:</p>
+    <div class="formula-display">
+        <p><strong>OFS = (PA + DA + RE + SA) / 4</strong></p>
+        <p>= ({{ "%.4f" | format((response.pa_score - 1) / 4) }} + {{ "%.4f" | format((response.da_score - 1) / 4) }} + {{ "%.4f" | format((response.re_score - 1) / 4) }} + {{ "%.4f" | format((response.sa_score - 1) / 4) }}) / 4</p>
+        <p>= <strong>{{ "%.4f" | format(response.ofs_score) }}</strong></p>
+    </div>
+
+    <h2>Next Steps</h2>
+    <ul>
+        <li>Use these results to identify priority areas for organizational development</li>
+        <li>Benchmark your score against industry peers (data available through the research)</li>
+        <li>Develop targeted improvement plans for lower-scoring constructs</li>
+        <li>Reassess periodically to track improvement over time</li>
+        <li>Contact the researcher for detailed analysis and recommendations</li>
+    </ul>
+</div>
+
+<div class="content-section">
+    <h2>Share Your Feedback on the ZFAAF Theory</h2>
+    <p>We value your opinion! Please share your thoughts about the Zimbabwe Fintech AI Adoption Framework (ZFAAF) and this assessment tool.</p>
+
+    <form method="POST" action="{{ url_for('submit_feedback') }}" class="feedback-form">
+        <input type="hidden" name="response_id" value="{{ response.id }}">
+
+        <div class="form-group">
+            <label for="feedback_name">Your Name *</label>
+            <input type="text" id="feedback_name" name="name" value="{{ response.contact_name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="feedback_org">Organization (Optional)</label>
+            <input type="text" id="feedback_org" name="organization" value="{{ response.organization_name or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="rating">How useful did you find this framework? *</label>
+            <div class="rating-scale">
+                <label><input type="radio" name="rating" value="5" required> <span>⭐⭐⭐⭐⭐ Extremely Useful</span></label>
+                <label><input type="radio" name="rating" value="4"> <span>⭐⭐⭐⭐ Very Useful</span></label>
+                <label><input type="radio" name="rating" value="3"> <span>⭐⭐⭐ Moderately Useful</span></label>
+                <label><input type="radio" name="rating" value="2"> <span>⭐⭐ Slightly Useful</span></label>
+                <label><input type="radio" name="rating" value="1"> <span>⭐ Not Useful</span></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="feedback_text">Your Comments & Suggestions *</label>
+            <textarea id="feedback_text" name="feedback_text" rows="6" placeholder="Share your thoughts on the ZFAAF theory, its relevance to Zimbabwe's context, the assessment tool, or suggestions for improvement..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </div>
+    </form>
+</div>
+
+<div class="contact-section">
+    <h2>Contact Information</h2>
+    <p>For more information about this research or to discuss your results:</p>
+    <p><strong>Martin Mushure</strong><br>
+    Business Marketing Information Systems<br>
+    University of Zimbabwe</p>
+</div>
+
+<div class="action-buttons">
+    <a href="{{ url_for('download_report', response_id=response.id) }}" class="btn btn-primary btn-download">
+        📄 Download Full PDF Report
+    </a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Return to Home</a>
+    <a href="{{ url_for('survey') }}" class="btn btn-secondary">Take Survey Again</a>
+</div>
+
+<div class="pdf-info">
+    <h3>📊 Comprehensive PDF Report Includes:</h3>
+    <ul>
+        <li><strong>Executive Summary:</strong> Complete OFS score with percentile ranking against all assessed organizations</li>
+        <li><strong>Visual Analytics:</strong> Radar chart, bar chart, and color-coded OFS gauge for easy interpretation</li>
+        <li><strong>Statistical Analysis:</strong> 5 key metrics including percentile ranking, consistency score, gap analysis, industry benchmarking, and construct-level comparisons</li>
+        <li><strong>Construct Breakdown:</strong> Detailed scores for Process Adaptability, Decision-Making Agility, Resource Elasticity, and Structural Adjustability</li>
+        <li><strong>Comparative Benchmarking:</strong> Side-by-side comparison with industry averages and standard deviation analysis</li>
+        <li><strong>Performance Interpretation:</strong> Clear explanations of what each metric means for your organization</li>
+        <li><strong>Actionable Recommendations:</strong> Personalized improvement strategies based on your lowest-scoring construct</li>
+        <li><strong>Research Context:</strong> Academic background and methodology information</li>
+        <li><strong>Professional Formatting:</strong> Multi-page report suitable for stakeholder presentations</li>
+    </ul>
+    <p style="margin-top: 1rem; padding: 1rem; background: #e3f2fd; border-radius: 5px;">
+        <strong>Note:</strong> Your PDF report is generated instantly and includes all calculations, visualizations, and statistical analysis. 
+        The report is suitable for sharing with leadership, board members, and stakeholders to demonstrate your organization's AI readiness.
+    </p>
+</div>
+{% endblock %}

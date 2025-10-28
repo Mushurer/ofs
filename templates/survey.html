@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}OFS Survey - Complete Assessment{% endblock %}
+
+{% block content %}
+<div class="survey-header">
+    <h1>Organizational Flexibility Score (OFS) Survey</h1>
+    <p>Please answer all questions honestly based on your organization's current state. This survey takes approximately 5-10 minutes to complete.</p>
+</div>
+
+<form method="POST" action="{{ url_for('submit_survey') }}" class="survey-form" id="surveyForm">
+    <div class="form-section">
+        <h2>Organization Information</h2>
+        
+        <div class="form-group">
+            <label for="organization_name">Organization Name (Optional)</label>
+            <input type="text" id="organization_name" name="organization_name">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_name">Your Name *</label>
+            <input type="text" id="contact_name" name="contact_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_email">Email Address (Optional)</label>
+            <input type="email" id="contact_email" name="contact_email">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_phone">Phone Number (Optional)</label>
+            <input type="tel" id="contact_phone" name="contact_phone">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Part 1: Process Adaptability (PA)</h2>
+        <p class="section-description">How well can your organization modify processes when new technologies are introduced?</p>
+        
+        <div class="question-group">
+            <label class="question-label">PA1. Our institution can modify marketing processes quickly when new technologies are introduced. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="pa1" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="pa1" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="pa1" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="pa1" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="pa1" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">PA2. We easily change operational workflows to integrate new tools. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="pa2" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="pa2" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="pa2" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="pa2" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="pa2" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">PA3. We regularly review processes and update them when needed. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="pa3" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="pa3" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="pa3" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="pa3" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="pa3" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Part 2: Decision-Making Agility (DA)</h2>
+        <p class="section-description">How efficiently does management make decisions regarding technology changes?</p>
+        
+        <div class="question-group">
+            <label class="question-label">DA1. Management makes timely decisions when technological changes are required. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="da1" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="da1" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="da1" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="da1" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="da1" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">DA2. Approval processes for tech initiatives are fast and efficient. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="da2" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="da2" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="da2" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="da2" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="da2" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">DA3. Leaders empower teams to act quickly on new tech opportunities. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="da3" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="da3" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="da3" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="da3" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="da3" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Part 3: Resource Elasticity (RE)</h2>
+        <p class="section-description">How well can your organization reallocate resources for new initiatives?</p>
+        
+        <div class="question-group">
+            <label class="question-label">RE1. Our organization can reallocate budget to support new AI projects. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="re1" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="re1" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="re1" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="re1" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="re1" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">RE2. We can reassign staff/time quickly when new initiatives arise. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="re2" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="re2" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="re2" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="re2" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="re2" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">RE3. We have contingency resources for pilot innovations. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="re3" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="re3" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="re3" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="re3" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="re3" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Part 4: Structural Adjustability (SA)</h2>
+        <p class="section-description">How flexible is your organization's internal structure for technology adoption?</p>
+        
+        <div class="question-group">
+            <label class="question-label">SA1. Our internal structure allows reorganization for technology adoption. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="sa1" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="sa1" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="sa1" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="sa1" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="sa1" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">SA2. Cross-functional teams are easily formed to support new tech. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="sa2" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="sa2" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="sa2" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="sa2" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="sa2" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+        
+        <div class="question-group">
+            <label class="question-label">SA3. Job roles are flexible enough to incorporate new responsibilities. *</label>
+            <div class="likert-scale">
+                <label><input type="radio" name="sa3" value="1" required> 1 - Strongly Disagree</label>
+                <label><input type="radio" name="sa3" value="2"> 2 - Disagree</label>
+                <label><input type="radio" name="sa3" value="3"> 3 - Neutral</label>
+                <label><input type="radio" name="sa3" value="4"> 4 - Agree</label>
+                <label><input type="radio" name="sa3" value="5"> 5 - Strongly Agree</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Submit Survey & Get Results</button>
+    </div>
+</form>
+
+<script>
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+    const requiredQuestions = ['pa1', 'pa2', 'pa3', 'da1', 'da2', 'da3', 're1', 're2', 're3', 'sa1', 'sa2', 'sa3'];
+    let allAnswered = true;
+    
+    requiredQuestions.forEach(function(question) {
+        if (!document.querySelector('input[name="' + question + '"]:checked')) {
+            allAnswered = false;
+        }
+    });
+    
+    if (!allAnswered) {
+        e.preventDefault();
+        alert('Please answer all survey questions before submitting.');
+        return false;
+    }
+});
+</script>
+{% endblock %}
